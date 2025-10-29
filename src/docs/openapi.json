@@ -1,0 +1,24 @@
+{
+"openapi": "3.0.3",
+"info": {
+"title": "BookVerse API",
+"version": "1.0.0"
+},
+"servers": [{ "url": "http://localhost:4000" }],
+"paths": {
+"/api/auth/signup": {"post": {"summary": "Sign up", "responses": {"201": {"description": "Created"}}}},
+"/api/auth/login": {"post": {"summary": "Login", "responses": {"200": {"description": "OK"}}}},
+"/api/books": {
+"get": {"summary": "List books"},
+"post": {"summary": "Create book", "security": [{"bearerAuth": []}]}
+},
+"/api/books/{id}": {"get": {"summary": "Get book by id", "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}]}},
+"/api/reviews": {"post": {"summary": "Create review", "security": [{"bearerAuth": []}]}},
+"/api/reviews/{id}/vote": {"patch": {"summary": "Vote review", "security": [{"bearerAuth": []}]}}
+},
+"components": {
+"securitySchemes": {
+"bearerAuth": {"type": "http", "scheme": "bearer", "bearerFormat": "JWT"}
+}
+}
+}
